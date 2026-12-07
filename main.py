@@ -1,38 +1,48 @@
 import tkinter as tk
 
-def start_quiz():
-    label_status.config(text="Quiz uruchomiony! (Kolejny krok: pytania)")
+def clear_window():
+    for widget in root.winfo_children():
+        widget.destroy()
+
+def select_meal(meal):
+    clear_window()
+    tk.Label(root, text = f"Wybrałeś: {meal}", font=("Arial", 16, "bold")).pack(pady=40)
+    tk.Label(root, text = "Kolejny krok", font=("Arial", 11),).pack(pady=10)
+
+def show_first_question():
+    clear_window()
+    tk.Label(root, text = "Na jaki posiłek masz ochotę?", font=("Arial", 16, "bold"),).pack(pady=25)
+    for meal in ["Śniadanie", "Obiad", "Kolacja"]:
+        tk.Button(
+            root,
+            text = meal,
+            font = ("Arial", 11),
+            width=18,
+            command = lambda m=meal: select_meal(m)
+        ).pack(pady=4)
+
+def show_start_screen():
+    clear_window()
+    tk.Label(root, text="What to Eat", font=("Arial", 20, "bold")).pack(pady=30)
+    tk.Label(
+        root,
+        text="Nie wiesz, co dzisiaj zjeść?\nOdpowiedz na kilka krótkich pytań!",
+        font=("Arial", 11),
+    ).pack(pady=10)
+    tk.Button(
+        root,
+        text="Rozpocznij quiz",
+        font=("Arial", 12, "bold"),
+        padx=20,
+        pady=10,
+        command=show_first_question,
+    ).pack(pady=20)
 
 #Konfiguracja głównego okna
 root = tk.Tk()
 root.title("What to eat")
 root.geometry("450x300")
 
-#Nagłówek
-label_title = tk.Label(root, text="What to eat", font=("Arial", 20, "bold"))
-label_title.pack(pady=30)
-
-#Opis
-label_desc = tk.Label(
-    root,
-    text="Nie wiesz co dzisiaj zjeść?\nOdpowiedz na kilka krótkich pytań!",
-    font = ("Arial", 12)
-)
-label_desc.pack(pady=10)
-
-#Przycisk startu
-btn_start = tk.Button(
-    root,
-    text = "Rozpocznij quiz",
-    font = ("Arial", 12, "bold"),
-    padx = 20,
-    pady = 10,
-    command = start_quiz,
-)
-btn_start.pack(pady=20)
-
-#Etykieta testowa (potwierdzenie kliknięcia)
-label_status = tk.Label(root, text="", font=("Arial", 10), fg = "green")
-label_status.pack(pady=5)
+show_start_screen()
 
 root.mainloop()
