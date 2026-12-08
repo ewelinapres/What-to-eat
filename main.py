@@ -9,10 +9,10 @@ def select_meal(meal):
     tk.Label(root, text = f"Wybrałeś: {meal}", font=("Arial", 16, "bold")).pack(pady=40)
     tk.Label(root, text = "Kolejny krok", font=("Arial", 11),).pack(pady=10)
 
-def show_first_question():
+def show_first_question(meals):
     clear_window()
     tk.Label(root, text = "Na jaki posiłek masz ochotę?", font=("Arial", 16, "bold"),).pack(pady=25)
-    for meal in ["Śniadanie", "Obiad", "Kolacja"]:
+    for meal in meals:
         tk.Button(
             root,
             text = meal,
@@ -44,5 +44,7 @@ root.title("What to eat")
 root.geometry("450x300")
 
 show_start_screen()
+
+#meals = ["Śniadanie", "Obiad", "Kolacja"]
 
 root.mainloop()
